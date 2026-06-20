@@ -1,0 +1,45 @@
+# ============================================================
+# HBase 表创建脚本 - Module 3 存储模块 (额外加分项)
+# ============================================================
+# 使用方法：
+#   1. 启动 HBase: start-hbase.sh
+#   2. 进入 HBase Shell: hbase shell
+#   3. 执行本脚本: hbase shell create_airline_table.txt
+#   或者直接在 hbase shell 中逐条执行以下命令
+# ============================================================
+
+# 创建命名空间（可选）
+create_namespace 'experiment'
+
+# 创建 HBase 表
+# 表名: experiment:airline_success_result
+# 列族: cf (存储 statDate, statHour, airlineCode, successCount)
+# RowKey: {statDate}_{statHour}_{airlineCode}
+# 预分区(可选): 按日期做 splits，提高写入并行度
+create 'experiment:airline_success_result', 'cf'
+
+# 查看表信息
+describe 'experiment:airline_success_result'
+
+# ============================================================
+# 验证命令
+# ============================================================
+
+# 扫描前10条数据
+scan 'experiment:airline_success_result', {LIMIT => 10}
+
+# 查询特定行
+get 'experiment:airline_success_result', '2018-08-30_00_CA'
+
+# 统计行数
+count 'experiment:airline_success_result'
+
+# 按日期前缀扫描（查询某天所有数据）
+scan 'experiment:airline_success_result', {ROWPREFIXFILTER => '2018-08-30'}
+
+# 按日期+小时前缀扫描（查询某天某小时所有数据）
+scan 'experiment:airline_success_result', {ROWPREFIXFILTER => '2018-08-30_00'}
+
+# 删除表（如需重建）
+# disable 'experiment:airline_success_result'
+# drop 'experiment:airline_success_result'

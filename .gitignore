@@ -1,0 +1,16 @@
+# Build outputs
+target/
+out/
+*.class
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+
+# Large raw dataset is kept locally only because GitHub blocks files >100MB.
+module1-kafka-producer/data/kafka_data.txt
+
+# Local server/cache artifacts
+.idea/
+.vscode/
+*.log
